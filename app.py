@@ -357,7 +357,7 @@ with left:
             app_name = st.text_input("SaaS App Name", "Calendly")
             base_url = st.text_input("Base API URL", "https://api.calendly.com")
             capabilities = st.multiselect("Required capabilities", ["Auth Setup", "Fetch Users", "Usage Events", "Cursor Pagination", "429 Retry / Backoff", "Redacted Logging"], default=["Auth Setup", "Fetch Users", "Usage Events", "Cursor Pagination", "429 Retry / Backoff", "Redacted Logging"])
-            model_mode = st.selectbox("Generation mode", ["Built-in Template (Demo Mode)", "OpenAI (gpt-4o)", "Anthropic (Claude 3.7 Sonnet)"])
+            model_mode = st.selectbox("Generation mode", ["Built-in Template (Demo Mode)", "OpenAI (gpt-4o)", "Anthropic (Claude 5.6 Sonnet)"])
             api_key = st.text_input("Optional model API key", type="password")
             simulate_429 = st.checkbox("Simulate HTTP 429 rate limit", value=True)
         if st.button("Generate integration code", key="generate_integration_code", type="primary", use_container_width=True):
