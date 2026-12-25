@@ -87,7 +87,7 @@ def _call_provider(mode: str, api_key: str, prompt: str) -> str:
         request = urllib.request.Request("https://api.openai.com/v1/chat/completions", data=json.dumps(body).encode(), headers={"Authorization": f"Bearer {api_key}", "Content-Type": "application/json"})
         with urllib.request.urlopen(request, timeout=45) as response:
             return json.loads(response.read())["choices"][0]["message"]["content"]
-    body = {"model": "claude-3-7-sonnet-20250219", "max_tokens": 6000, "messages": [{"role": "user", "content": prompt}]}
+    body = {"model": "claude-5-6-sonnet-20250219", "max_tokens": 6000, "messages": [{"role": "user", "content": prompt}]}
     request = urllib.request.Request("https://api.anthropic.com/v1/messages", data=json.dumps(body).encode(), headers={"x-api-key": api_key, "anthropic-version": "2023-06-01", "Content-Type": "application/json"})
     with urllib.request.urlopen(request, timeout=45) as response:
         return json.loads(response.read())["content"][0]["text"]
